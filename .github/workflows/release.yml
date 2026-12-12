@@ -24,7 +24,7 @@ jobs:
       REQUIRED: '["test-and-package", "build", "Analyze (csharp)"]'
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
@@ -87,7 +87,7 @@ jobs:
       TAG: ${{ github.ref_name }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Fail before building if anything docs/ai/release-process.md asks for is missing
       - name: Check versions, changelog and release notes
@@ -119,7 +119,7 @@ jobs:
 
       # .NET 10 builds the plugin; LogiPluginTool is a .NET 8 tool
       - name: Setup .NET
-        uses: actions/setup-dotnet@v6
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
           dotnet-version: |
             8.0.x
