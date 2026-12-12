@@ -49,6 +49,8 @@ jobs:
 
       - name: Auto-merge patch updates only
         if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
-        run: gh pr merge --auto --squash "${{ github.event.pull_request.html_url }}"
+        # Event data goes through env, never into the script text
+        run: gh pr merge --auto --squash "$PR_URL"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
