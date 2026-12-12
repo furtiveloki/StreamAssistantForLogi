@@ -22,3 +22,5 @@ test_output.txt
 
 # OS
 .DS_Store
+# Logitech proprietary SDK binary: installed with Logi Plugin Service, never committed
+PluginApi.dll

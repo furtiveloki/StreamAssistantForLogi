@@ -53,7 +53,7 @@
 
 - **Windows**: `C:\Program Files\Logi\LogiPluginService\PluginApi.dll`
 - **macOS**: `/Applications/Utilities/LogiPluginService.app/Contents/MonoBundle/PluginApi.dll`
-- **CI**: `ci/PluginApi.dll` (stub for build validation without installed service)
+- **CI**: the same Windows path. `.github/actions/install-pluginapi` installs Logi Options+ from Logitech's download and checks the Logitech signature on the installer and the DLL. The DLL is proprietary: never commit it (`.gitignore` blocks it).
 
 ## Code Style — EditorConfig Enforced Rules
 

@@ -20,11 +20,9 @@ jobs:
         with:
           dotnet-version: '10.x'
 
-      - name: Setup PluginApi.dll for CI
-        run: |
-          mkdir -p "C:\Program Files\Logi\LogiPluginService"
-          copy "ci\PluginApi.dll" "C:\Program Files\Logi\LogiPluginService\PluginApi.dll"
-        shell: cmd
+      # PluginApi.dll is Logitech's proprietary binary and must never be committed: install it with Logi Options+
+      - name: Install PluginApi.dll
+        uses: ./.github/actions/install-pluginapi
 
       - name: Restore
         run: dotnet restore OBSStudioForLogiPlugin.sln

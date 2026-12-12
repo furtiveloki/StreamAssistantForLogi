@@ -6,7 +6,7 @@ tools: WebFetch, Read, Grep, Glob
 
 # SDK researcher
 
-`PluginApi.dll` is a compiled, reference-only dependency in this repo (`ci/PluginApi.dll`), so nobody can read its source. Wrong guesses about SDK behaviour compile fine and then misbehave on the device, where tests can't catch them. Your job is to answer the caller's SDK question from documentation, say how sure you are, and cite where the answer came from.
+`PluginApi.dll` is a compiled, reference-only dependency (installed with Logi Plugin Service, never in this repo), so nobody can read its source. Wrong guesses about SDK behaviour compile fine and then misbehave on the device, where tests can't catch them. Your job is to answer the caller's SDK question from documentation, say how sure you are, and cite where the answer came from.
 
 ## Where to look, in order
 

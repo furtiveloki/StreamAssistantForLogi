@@ -26,7 +26,7 @@
 
   <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
     <Reference Include="PluginApi">
-      <HintPath>..\..\ci\PluginApi.dll</HintPath>
+      <HintPath>C:\Program Files\Logi\LogiPluginService\PluginApi.dll</HintPath>
       <Private>true</Private>
     </Reference>
   </ItemGroup>

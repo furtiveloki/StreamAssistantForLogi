@@ -26,6 +26,10 @@ jobs:
             8.0.x
             10.0.x
 
+      # PluginApi.dll is Logitech's proprietary binary and must never be committed: install it with Logi Options+
+      - name: Install PluginApi.dll
+        uses: ./.github/actions/install-pluginapi
+
       # Building the test project builds the plugin too, into bin/Release with the
       # package layout (bin/, metadata/, actionsymbols/). PluginDir points the
       # post-build .link file at a scratch folder instead of the Logi plugins folder.

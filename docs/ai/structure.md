@@ -25,7 +25,7 @@ OBSStudioForLogiPlugin/
 ├── .claude/agents/               # Claude Code subagents (see docs/ai/agents.md)
 ├── .github/workflows/            # CI: build.yml, release.yml, dependency-check.yml, markdown-lint.yml
 ├── bin/                          # Build output (Debug/Release)
-├── ci/                           # CI-only PluginApi.dll stub
+├── .github/actions/              # install-pluginapi: Logi Options+ install for CI
 ├── tools/icons/                  # Icon generator, csproj sync and reference sheet (Python)
 ├── OBSStudioForLogiPlugin.sln
 ├── CHANGELOG.md, RELEASE_NOTES_v*.md
