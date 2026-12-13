@@ -21,10 +21,10 @@ pluginFileName: OBSStudioForLogiPlugin.dll
 version: 2.1.1
 
 # Author of the plugin. The author can be a company or an individual developer.
-author: Stephen Moretti
+author: Furtive Loki
 
 # Copyright information.
-copyright: Copyright © 2026 Stephen Moretti. All rights reserved.
+copyright: Copyright © 2026 Furtive Loki. All rights reserved.
 
 # ==================================================================================================
 # PLUGIN SETTINGS

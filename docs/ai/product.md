@@ -5,7 +5,7 @@
 - **Name**: Streaming Assistant (package display name) / OBSStudioForLogiPlugin (assembly name)
 - **Package ID**: OBSStudioForLogi
 - **Current version**: see `version:` in `src/package/metadata/LoupedeckPackage.yaml` (2.0.1 at the time of writing)
-- **Author**: Stephen Moretti
+- **Author**: Furtive Loki
 - **License**: MIT
 - **Repository**: <https://github.com/furtiveloki/StreamAssistantForLogi>
 
