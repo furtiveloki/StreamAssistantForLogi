@@ -1,13 +1,13 @@
 # Logitech/Loupedeck Plugin for interacting with OBS Studio
 
-[![Dependency Check](https://github.com/mrnil/OBSStudioForLogi/actions/workflows/dependency-check.yml/badge.svg)](https://github.com/mrnil/OBSStudioForLogi/actions/workflows/dependency-check.yml)
-[![Build and Test](https://github.com/mrnil/OBSStudioForLogi/actions/workflows/build.yml/badge.svg)](https://github.com/mrnil/OBSStudioForLogi/actions/workflows/build.yml)
-[![Markdown Lint](https://github.com/mrnil/OBSStudioForLogi/actions/workflows/markdown-lint.yml/badge.svg)](https://github.com/mrnil/OBSStudioForLogi/actions/workflows/markdown-lint.yml)
+[![Dependency Check](https://github.com/furtiveloki/StreamAssistantForLogi/actions/workflows/dependency-check.yml/badge.svg)](https://github.com/furtiveloki/StreamAssistantForLogi/actions/workflows/dependency-check.yml)
+[![Build and Test](https://github.com/furtiveloki/StreamAssistantForLogi/actions/workflows/build.yml/badge.svg)](https://github.com/furtiveloki/StreamAssistantForLogi/actions/workflows/build.yml)
+[![Markdown Lint](https://github.com/furtiveloki/StreamAssistantForLogi/actions/workflows/markdown-lint.yml/badge.svg)](https://github.com/furtiveloki/StreamAssistantForLogi/actions/workflows/markdown-lint.yml)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![OBS Studio](https://img.shields.io/badge/OBS%20Studio-28.0%2B-302E31?logo=obsstudio)](https://obsproject.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/mrnil/OBSStudioForLogi)](https://github.com/mrnil/OBSStudioForLogi/releases)
-[![Issues](https://img.shields.io/github/issues/mrnil/OBSStudioForLogi)](https://github.com/mrnil/OBSStudioForLogi/issues)
+[![Release](https://img.shields.io/github/v/release/furtiveloki/StreamAssistantForLogi)](https://github.com/furtiveloki/StreamAssistantForLogi/releases)
+[![Issues](https://img.shields.io/github/issues/furtiveloki/StreamAssistantForLogi)](https://github.com/furtiveloki/StreamAssistantForLogi/issues)
 
 Control OBS Studio directly from your Logitech/Loupedeck hardware device with dedicated buttons and real-time status displays.
 
@@ -15,9 +15,9 @@ Control OBS Studio directly from your Logitech/Loupedeck hardware device with de
 
 Please note that this is not a plugin or an extension for OBS. This project is not supported by or affiliated with the OBS Project and is not listed in their community.
 
-This project interacts with the websocket server using [obs-websocket-dotnet](https://github.com/BarRaider/obs-websocket-dotnet) and is a plugin for Logitech Option+ and Loupedeck software that utilise the underlying LogiPluginService and [Logi Actions SDK](https://logitech.github.io/actions-sdk-docs/). See [the project structure](https://github.com/mrnil/OBSStudioForLogi/blob/main/docs/ai/structure.md) for further details.
+This project interacts with the websocket server using [obs-websocket-dotnet](https://github.com/BarRaider/obs-websocket-dotnet) and is a plugin for Logitech Option+ and Loupedeck software that utilise the underlying LogiPluginService and [Logi Actions SDK](https://logitech.github.io/actions-sdk-docs/). See [the project structure](https://github.com/furtiveloki/StreamAssistantForLogi/blob/main/docs/ai/structure.md) for further details.
 
-An AI Coding Assistant has been used to support the development of this project and the understanding of associated technologies and libraries. The project uses strong engineering principles including [TDD](https://github.com/mrnil/OBSStudioForLogi/blob/main/docs/ai/guidelines.md), [secure coding principles](https://github.com/mrnil/OBSStudioForLogi/blob/main/docs/ai/secure-coding.md) and [conventional commits](https://github.com/mrnil/OBSStudioForLogi/blob/main/docs/ai/commit-conventions.md) to ensure every change is well understood, reliable and tested as appropriate. Please do report any issues you find with the tests or code base that I may have missed.
+An AI Coding Assistant has been used to support the development of this project and the understanding of associated technologies and libraries. The project uses strong engineering principles including [TDD](https://github.com/furtiveloki/StreamAssistantForLogi/blob/main/docs/ai/guidelines.md), [secure coding principles](https://github.com/furtiveloki/StreamAssistantForLogi/blob/main/docs/ai/secure-coding.md) and [conventional commits](https://github.com/furtiveloki/StreamAssistantForLogi/blob/main/docs/ai/commit-conventions.md) to ensure every change is well understood, reliable and tested as appropriate. Please do report any issues you find with the tests or code base that I may have missed.
 
 ## Features
 
@@ -51,7 +51,7 @@ An AI Coding Assistant has been used to support the development of this project 
 
 ## Installation
 
-Download the latest `.lplug4` from the [Releases page](https://github.com/mrnil/OBSStudioForLogi/releases) and double-click it, or see [INSTALL.md](INSTALL.md). Launch OBS Studio and the plugin connects automatically.
+Download the latest `.lplug4` from the [Releases page](https://github.com/furtiveloki/StreamAssistantForLogi/releases) and double-click it, or see [INSTALL.md](INSTALL.md). Launch OBS Studio and the plugin connects automatically.
 
 To build from source instead, run `dotnet build src/OBSStudioForLogiPlugin.csproj -c Release`. The build links the plugin into Logi Plugin Service through a `.link` file.
 
