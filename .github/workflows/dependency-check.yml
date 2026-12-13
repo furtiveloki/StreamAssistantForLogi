@@ -7,6 +7,9 @@ on:
     branches: [main]
   push:
     branches: [main]
+  # Weekly, so a new advisory against an unchanged package still fails a run
+  schedule:
+    - cron: '0 6 * * 1'
 
 jobs:
   build:
@@ -28,6 +31,18 @@ jobs:
 
       - name: Restore
         run: dotnet restore OBSStudioForLogiPlugin.sln
+
+      # Fails on any NuGet package, direct or transitive, with a published advisory (OWASP A06).
+      # Both projects have packages. DLLs that ship with PluginApi.dll aren't NuGet packages, so aren't covered.
+      - name: Check for vulnerable NuGet packages
+        shell: pwsh
+        run: |
+          foreach ($project in 'src/OBSStudioForLogiPlugin.csproj', 'tests/OBSStudioForLogiPlugin.Tests/OBSStudioForLogiPlugin.Tests.csproj') {
+            $out = dotnet list $project package --vulnerable --include-transitive 2>&1 | Out-String
+            $out
+            if ($LASTEXITCODE) { throw "dotnet list package failed for $project" }
+            if ($out -match 'has the following vulnerable packages') { throw "Vulnerable NuGet packages found in $project" }
+          }
 
       - name: Build
         run: dotnet build OBSStudioForLogiPlugin.sln --no-restore --configuration Release

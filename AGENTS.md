@@ -105,7 +105,8 @@ Read these when the task needs them, not all up front. They are the source of tr
 ## CI
 
 - `.github/workflows/build.yml` ("Build and Test"), check `test-and-package`: runs the full test suite and packages the plugin. This is the check that proves the tests passed.
-- `.github/workflows/dependency-check.yml` ("Dependency Check & Build"), check `build`: restores and builds only, so a green `build` alone doesn't mean the tests pass. Its `auto-merge-dependabot` job auto-merges semver-patch Dependabot bumps (squash); minor and major bumps wait for a person.
+- `.github/workflows/dependency-check.yml` ("Dependency Check & Build"), check `build`: restores, fails on any NuGet package (direct or transitive, in either project) with a published advisory, then builds. It doesn't run the tests, so a green `build` alone doesn't mean they pass. It also runs weekly, so new advisories surface without a push. Its `auto-merge-dependabot` job auto-merges semver-patch Dependabot bumps (squash); minor and major bumps wait for a person.
+- `.github/workflows/secret-scan.yml` ("Secret Scan"), check `gitleaks`: scans the whole git history with a pinned gitleaks binary whose SHA-256 is checked. Dependabot doesn't update it: bump `GITLEAKS_VERSION` and `GITLEAKS_SHA256` together.
 - `.github/workflows/markdown-lint.yml`, check `rumdl`.
 - `.github/workflows/release.yml`: runs on `v*` tags only, after checking every check on the tagged commit passed.
 - Dependabot (`.github/dependabot.yml`) covers the plugin and test projects, the GitHub Actions, and LogiPluginTool. It doesn't update `rumdl`'s binary version (the `version:` input in `markdown-lint.yml`): change it in the PR that bumps the `rvben/rumdl` action tag.
