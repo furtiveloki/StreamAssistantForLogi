@@ -14,10 +14,11 @@ The plugin talks to OBS through obs-websocket-dotnet (NuGet `obs-websocket-dotne
    - `docs/ai/obs-websocket-api-complete.md`: every request and event, and whether the plugin uses it.
    - `docs/ai/protocol-gap-analysis.md`: library behaviour, protocol details and design notes for planned features.
    - `docs/ai/multi-instance-obs-design.md`, `docs/ai/vu-meters-learnings.md`: past decisions.
-2. **The library source**, a local clone at `B:\development\obs-websocket-dotnet` (Windows path; in Bash use `/b/development/obs-websocket-dotnet`):
-   - `obs-websocket-dotnet/OBSWebsocket_Requests.cs` (requests), `Events.cs` (events), `Types/` (response models), `IOBSWebsocket.cs`, `Communication/`.
-   - Remotes: `origin` is upstream `BarRaider/obs-websocket-dotnet`, `fork` is `furtiveloki/obs-websocket-dotnet`. The working copy may be checked out on a fix branch, so answer for the version the plugin actually uses: read files at that tag with `git -C /b/development/obs-websocket-dotnet show v5.7.0:obs-websocket-dotnet/<file>` (substitute the version from the csproj).
-   - Use `git` only to read (`show`, `log`, `diff`, `branch`, `tag`, `fetch`). Never check out, commit, reset or push in that repo; it may hold someone's work in progress.
+2. **The library source**, at the version the plugin uses (the `obs-websocket-dotnet` `PackageReference` in `src/OBSStudioForLogiPlugin.csproj`; upstream tags it `v<version>`, for example `v5.7.0`):
+   - Files: `obs-websocket-dotnet/OBSWebsocket_Requests.cs` (requests), `Events.cs` (events), `Types/` (response models), `IOBSWebsocket.cs`, `Communication/`.
+   - **If a local clone exists** at `B:\development\obs-websocket-dotnet` (in Bash, `/b/development/obs-websocket-dotnet`; it's the maintainer's, so contributors won't have it): remotes `origin` is upstream `BarRaider/obs-websocket-dotnet` and `fork` is `furtiveloki/obs-websocket-dotnet`. The working copy may be on a fix branch, so read files at the tag: `git -C /b/development/obs-websocket-dotnet show v5.7.0:obs-websocket-dotnet/<file>`. Use `git` only to read (`show`, `log`, `diff`, `branch`, `tag`, `fetch`). Never check out, commit, reset or push in that repo; it may hold someone's work in progress.
+   - **Otherwise**, read the same files from GitHub at the tag with WebFetch: `https://raw.githubusercontent.com/BarRaider/obs-websocket-dotnet/v5.7.0/obs-websocket-dotnet/<file>` (substitute the version). List a folder such as `Types/` at `https://github.com/BarRaider/obs-websocket-dotnet/tree/v5.7.0/obs-websocket-dotnet/Types`. Don't clone the library into this repo.
+   - Say which of the two you read in your sources.
 3. **The protocol spec**: <https://github.com/obsproject/obs-websocket/blob/master/docs/generated/protocol.md> (the raw file is at `https://raw.githubusercontent.com/obsproject/obs-websocket/master/docs/generated/protocol.md`). It gives each request's fields, the event subscription each event needs, and the RPC version and OBS version that added it.
 4. **How the plugin uses it today**: `grep` in `src/Services/` (especially `OBSWebsocketAdapter*`, `OBSWebSocketManager*`, `OBSActionExecutor*`).
 
@@ -26,7 +27,7 @@ The plugin talks to OBS through obs-websocket-dotnet (NuGet `obs-websocket-dotne
 - **Library coverage**: whether obs-websocket-dotnet wraps the request or event at all, and whether its C# types drop fields the protocol sends. If it doesn't wrap it, say how the plugin could send it raw (look for an existing raw-request path in the adapter, such as the scene item list parsing) instead.
 - **Event subscriptions**: high-volume events (`InputVolumeMeters`, `InputActiveStateChanged`, `InputShowStateChanged`, `SceneItemTransformChanged`) need explicit subscription flags.
 - **OBS version**: the plugin supports OBS 28.0+; flag anything newer (for example recording chapters need OBS 30.2+).
-- **Known library bug**: 5.7.0 raises `Connected` on every `ReIdentify`. The fix is on `fork` branch `fix/connected-raised-on-reidentify`, and `SessionGate` works around it (`docs/ai/assessment.md` #24). When asked about the fix's status, check `git log` on that branch, and the upstream PR and releases with WebFetch on `https://github.com/BarRaider/obs-websocket-dotnet/pulls` and `/releases`.
+- **Known library bug**: 5.7.0 raises `Connected` on every `ReIdentify`. The fix is on `fork` branch `fix/connected-raised-on-reidentify`, and `SessionGate` works around it (`docs/ai/assessment.md` #24). When asked about the fix's status, check that branch's history (`git log` in the local clone, or `https://github.com/furtiveloki/obs-websocket-dotnet/commits/fix/connected-raised-on-reidentify` with WebFetch), and the upstream PR and releases with WebFetch on `https://github.com/BarRaider/obs-websocket-dotnet/pulls` and `/releases`.
 
 ## Answer
 
