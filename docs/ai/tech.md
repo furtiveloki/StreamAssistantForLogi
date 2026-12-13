@@ -103,19 +103,19 @@ Releases are built and packaged by `.github/workflows/release.yml` when a `v*` t
 dotnet tool restore
 
 # Create .lplug4 package
-dotnet logiplugintool pack "b:\development\OBSStudioForLogiPlugin\bin\Release" "b:\development\OBSStudioForLogiPlugin\OBSStudioForLogiPlugin-v{VERSION}.lplug4"
+dotnet logiplugintool pack ./bin/Release ./OBSStudioForLogiPlugin-v{VERSION}.lplug4
 
 # Verify package
-dotnet logiplugintool verify "b:\development\OBSStudioForLogiPlugin\OBSStudioForLogiPlugin-v{VERSION}.lplug4"
+dotnet logiplugintool verify ./OBSStudioForLogiPlugin-v{VERSION}.lplug4
 
 # Check metadata
-dotnet logiplugintool metadata "b:\development\OBSStudioForLogiPlugin\OBSStudioForLogiPlugin-v{VERSION}.lplug4"
+dotnet logiplugintool metadata ./OBSStudioForLogiPlugin-v{VERSION}.lplug4
 ```
 
 **LogiPluginTool locations:**
 
 - Preferred: `dotnet logiplugintool` after `dotnet tool restore`, which runs the version pinned in `.config/dotnet-tools.json`, the same one CI uses
-- Also works: `C:\Users\steph\.dotnet\tools\logiplugintool.exe` (dotnet global tool, callable as `LogiPluginTool`). Keep it at the pinned version, or it may pack differently from CI
+- Also works: the dotnet global tool (`%USERPROFILE%\.dotnet\tools\logiplugintool.exe` on Windows, `~/.dotnet/tools/logiplugintool` on macOS; callable as `LogiPluginTool`). Keep it at the pinned version, or it may pack differently from CI
 - ❌ Do NOT use: `C:\Program Files\Logi\LogiPluginService\LogiPluginTool.exe` (broken — missing companion DLL)
 
 ## Version Management
