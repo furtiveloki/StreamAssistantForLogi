@@ -48,7 +48,7 @@ Details:
 
 ## Project rules
 
-- **Warnings:** this project doesn't yet build with warnings as errors. Keep the build free of warnings anyway, and don't add new ones.
+- **Warnings:** both projects set `TreatWarningsAsErrors`. The code-style rules in `src/.editorconfig` run in the editor, not the build, so the build doesn't catch them (assessment #36).
 - **Commit types:** this repo also uses `perf` and `revert`, and its hook accepts them.
 - **Code style:** follow `docs/ai/guidelines.md` exactly. `.editorconfig` enforces BCL type names (`String`, not `string`), no `var`, mandatory `this.` qualification and Allman braces as warnings, but the convention is followed strictly regardless.
 - **Test scope:** all new business logic needs tests (`docs/ai/guidelines.md` TDD Scope and `docs/ai/test-coverage.md`). The SDK-dependent `src/Actions/` layer is exempt from strict coverage targets; the same section says why.

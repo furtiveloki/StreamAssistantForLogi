@@ -57,7 +57,7 @@
 
 ## Code Style — EditorConfig Enforced Rules
 
-The `.editorconfig` in `src/` sets the following as warnings. The editor shows them, but the build doesn't report them because `EnforceCodeStyleInBuild` isn't set, and the file doesn't apply to `tests/` (assessment #36):
+Both projects build with `TreatWarningsAsErrors`, so any compiler or analyzer warning fails the build. The `.editorconfig` in `src/` sets the following as warnings. The editor shows them, but the build doesn't report them because `EnforceCodeStyleInBuild` isn't set, and the file doesn't apply to `tests/` (assessment #36):
 
 - **`this.` qualification required** for all fields, methods, properties, events
 - **No `var`** — explicit types always (`csharp_style_var_*` = false)
