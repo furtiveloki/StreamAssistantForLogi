@@ -13,10 +13,13 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 ### Getting Started
 
-1. Clone the repository
-2. Open `OBSStudioForLogiPlugin.sln` in Visual Studio
-3. Build the plugin: `dotnet build src/OBSStudioForLogiPlugin.csproj` (this also links it into Logi Plugin Service and reloads it)
-4. Run tests: `dotnet test tests/OBSStudioForLogiPlugin.Tests/OBSStudioForLogiPlugin.Tests.csproj`
+1. Fork the repository and clone your fork
+2. Run `git config core.hooksPath .githooks` once. The hooks check commit messages and scan staged changes for secrets ([gitleaks](https://github.com/gitleaks/gitleaks) must be installed)
+3. Open `OBSStudioForLogiPlugin.sln` in Visual Studio
+4. Build the plugin: `dotnet build src/OBSStudioForLogiPlugin.csproj` (this also links it into Logi Plugin Service and reloads it, so your device runs this build)
+5. Run tests: `dotnet test tests/OBSStudioForLogiPlugin.Tests/OBSStudioForLogiPlugin.Tests.csproj`. Add `-p:PluginDir=<scratch-folder>/` to build and test without changing which build your device runs
+
+The full command list, with each command's side effects, is in the "Commands" table in [AGENTS.md](AGENTS.md).
 
 ## Development Guidelines
 
@@ -41,7 +44,7 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 - Use conventional commit format: `type(scope): description`
 
-- Types: `feat`, `fix`, `perf`, `docs`, `test`, `refactor`, `build`, `chore`
+- Types: `feat`, `fix`, `perf`, `docs`, `test`, `refactor`, `build`, `ci`, `chore`, `revert` (the `commit-msg` hook checks this)
 
 - Include detailed body explaining what changed and why
 
@@ -61,12 +64,12 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 ### Pull Request Process
 
-1. Create a feature branch from `main`
+1. Create a branch in your fork
 2. Implement changes with tests
 3. Ensure all tests pass
 4. Update documentation (README, USER_MANUAL, TODO, CHANGELOG, `docs/ai/`)
 5. Commit with conventional commit messages
-6. Create pull request with detailed description
+6. Open a pull request against `main` with a detailed description. CI must pass. Pull requests are squash-merged, so your commits don't need to be signed
 
 ## Adding New Features
 
@@ -138,7 +141,7 @@ dotnet test tests/OBSStudioForLogiPlugin.Tests/OBSStudioForLogiPlugin.Tests.cspr
 
 ### AI Context Docs (`docs/ai/`)
 
-Reference material for both human contributors and AI coding assistants (Claude Code reads `CLAUDE.md`/`AGENTS.md` at the repo root, which point here). Key files:
+Reference material for both human contributors and AI coding assistants (`AGENTS.md` at the repo root points AI assistants here). Key files:
 
 - `product.md`: Product overview and use cases
 - `structure.md`: Project structure and components
@@ -147,7 +150,14 @@ Reference material for both human contributors and AI coding assistants (Claude 
 - `secure-coding.md`: Security principles for this project
 - `commit-conventions.md`: Commit message format and rules
 - `assessment.md` / `test-coverage.md` / `release-process.md`: Findings backlog, test architecture, release checklist
-- `agents.md`: The Claude subagents in `.claude/agents/`
+- `agents.md`: The Claude Code subagents, local and from plugins
+
+## AI assistants
+
+- `AGENTS.md` holds the instructions for AI coding assistants, and `CLAUDE.md` points Claude Code at it. Most other assistants read `AGENTS.md` directly.
+- Claude Code offers to install this project's plugins (listed in `.claude/settings.json`) when you trust the folder. Accept to get the project's SDK knowledge and agents.
+- Run `git config core.hooksPath .githooks` once after cloning. The hooks check commit messages and scan staged changes for secrets ([gitleaks](https://github.com/gitleaks/gitleaks) must be installed).
+- Don't skip the hooks (`--no-verify`): CI doesn't repeat the secret scan or the commit message check.
 
 ## Questions?
 
