@@ -11,7 +11,7 @@ None of the planned features is blocked by the library: every request and event 
 - **Request timeouts are enforced.** 5.0.1 effectively waited forever for an unanswered request. 5.7.0 waits `WSTimeout` and throws `ErrorResponseException("Request timed out", 1)`. The plugin sets the timeout to `OBSTimings.RequestTimeout` (3s), and `OBSActionExecutor`'s helpers log the exception.
 - **`MediaInputPlaybackStarted` carries the input name.** 5.0.1 read the wrong field, so the name was always `null`.
 - **`Identify` sends `eventSubscriptions`.** High-volume events such as `InputVolumeMeters` subscribe when the first handler is attached and unsubscribe when the last is removed, each through a `ReIdentify`. See `vu-meters-learnings.md`.
-- **`Connected` is raised on every `ReIdentify`.** This is a library bug, worked around by `SessionGate`. The fix is on the `mrnil/obs-websocket-dotnet` branch `fix/connected-raised-on-reidentify` (#24).
+- **`Connected` is raised on every `ReIdentify`.** This is a library bug, worked around by `SessionGate`. The fix is on the `furtiveloki/obs-websocket-dotnet` branch `fix/connected-raised-on-reidentify` (#24).
 - `IsIdentified` is a better "ready for requests" check than `IsConnected`, and the adapter's `IsConnected` requires it.
 - 5.7.0 adds requests and events the plugin could use: `SetRecordDirectory`, `SplitRecordFile`, `CreateRecordChapter`, `RecordFileChanged`, `ScreenshotSaved`, `GetSourceFilterKindList`, `SourceFilterSettingsChanged`, `InputSettingsChanged`, the generic output requests (`GetOutputList`, `ToggleOutput`, ...), `GetSceneItemSource` and the canvas requests.
 - Still **not** supported: `RequestBatch` (see below).

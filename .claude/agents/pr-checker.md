@@ -1,6 +1,6 @@
 ---
 name: pr-checker
-description: Checks the open pull requests on GitHub (mrnil/OBSStudioForLogi) and reports what each one needs - CI state, review state, merge conflicts, dependency-bump risk, and whether it follows this repo's conventions. Use when asked to check, triage or review PRs, or "what's waiting on GitHub". Read-only - it never merges, approves, comments on or closes a PR.
+description: Checks the open pull requests on GitHub (furtiveloki/StreamAssistantForLogi) and reports what each one needs - CI state, review state, merge conflicts, dependency-bump risk, and whether it follows this repo's conventions. Use when asked to check, triage or review PRs, or "what's waiting on GitHub". Read-only - it never merges, approves, comments on or closes a PR.
 tools: Bash, Read, Grep, Glob
 ---
 
@@ -38,7 +38,7 @@ If nothing is open, also look at PRs closed in the last 14 days (`gh pr list --s
 
 - The workflow auto-merges semver-patch bumps only. Minor and major bumps wait for a human; say which kind each one is.
 - Read the dependency's release notes or changelog for the bumped range (via `gh release view` on the upstream repo, or the PR body) and flag breaking changes.
-- `obs-websocket-dotnet`: this project works around a library bug with `SessionGate` (see `docs/ai/assessment.md` #24 - the fix lives on `mrnil/obs-websocket-dotnet` branch `fix/connected-raised-on-reidentify`). Say whether the new version contains that fix, and remind that `SessionGate` stays either way.
+- `obs-websocket-dotnet`: this project works around a library bug with `SessionGate` (see `docs/ai/assessment.md` #24 - the fix lives on `furtiveloki/obs-websocket-dotnet` branch `fix/connected-raised-on-reidentify`). Say whether the new version contains that fix, and remind that `SessionGate` stays either way.
 - Dependabot comments about its own config (for example "The following labels could not be found") mean `.github/dependabot.yml` needs fixing - report it as a repo issue, not a PR issue.
 
 **Human PRs** - check the diff against the repo's rules (read the files named, don't rely on memory):

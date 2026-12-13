@@ -7,7 +7,7 @@
 - **Current version**: see `version:` in `src/package/metadata/LoupedeckPackage.yaml` (2.0.1 at the time of writing)
 - **Author**: Stephen Moretti
 - **License**: MIT
-- **Repository**: <https://github.com/mrnil/OBSStudioForLogi>
+- **Repository**: <https://github.com/furtiveloki/StreamAssistantForLogi>
 
 ## Purpose
 

@@ -55,7 +55,7 @@ None open.
 
 ### 24. SessionGate Depends on an Unreleased Library Fix (Dependency)
 
-**Problem**: obs-websocket-dotnet 5.7.0 raises `Connected` on every `ReIdentify`. `SessionGate` works around this in the plugin. The library fix is on the `mrnil/obs-websocket-dotnet` branch `fix/connected-raised-on-reidentify`, and the upstream PR and release are still pending.
+**Problem**: obs-websocket-dotnet 5.7.0 raises `Connected` on every `ReIdentify`. `SessionGate` works around this in the plugin. The library fix is on the `furtiveloki/obs-websocket-dotnet` branch `fix/connected-raised-on-reidentify`, and the upstream PR and release are still pending.
 
 **Fix**: Open the upstream PR, and upgrade once it is released. Keep `SessionGate` after upgrading: it is cheap and also covers any other source of duplicate `Connected` events.
 

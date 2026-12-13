@@ -18,7 +18,7 @@ This plugin is **not** an OBS extension — it communicates with OBS through its
 
 ### Installation
 
-1. Download the latest `.lplug4` file from the [Releases page](https://github.com/mrnil/OBSStudioForLogi/releases)
+1. Download the latest `.lplug4` file from the [Releases page](https://github.com/furtiveloki/StreamAssistantForLogi/releases)
 2. Double-click the file to install, or open Logi Options+ and import the plugin
 3. Restart the Logi Plugin Service if prompted
 
@@ -430,6 +430,6 @@ To find the exact name of a source in OBS:
 
 ## Getting Help
 
-- **Report bugs**: [GitHub Issues](https://github.com/mrnil/OBSStudioForLogi/issues)
-- **Source code**: [GitHub Repository](https://github.com/mrnil/OBSStudioForLogi)
+- **Report bugs**: [GitHub Issues](https://github.com/furtiveloki/StreamAssistantForLogi/issues)
+- **Source code**: [GitHub Repository](https://github.com/furtiveloki/StreamAssistantForLogi)
 - **License**: MIT — free to use, modify, and distribute
