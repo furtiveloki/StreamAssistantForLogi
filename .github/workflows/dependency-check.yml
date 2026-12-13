@@ -44,8 +44,12 @@ jobs:
             if ($out -match 'has the following vulnerable packages') { throw "Vulnerable NuGet packages found in $project" }
           }
 
+      # PluginDir points the post-build .link file at a scratch folder instead of the
+      # Logi plugins folder, as build.yml does (AGENTS.md: every plugin build passes it)
       - name: Build
-        run: dotnet build OBSStudioForLogiPlugin.sln --no-restore --configuration Release
+        run: |
+          New-Item -ItemType Directory -Force "${{ runner.temp }}/pluginlink" | Out-Null
+          dotnet build OBSStudioForLogiPlugin.sln --no-restore --configuration Release -p:PluginDir=${{ runner.temp }}/pluginlink/
 
   auto-merge-dependabot:
     needs: build
