@@ -1,0 +1,7 @@
+#!/bin/sh
+# Enforce Conventional Commits on the subject line: type(scope)!: description
+head -n 1 "$1" | grep -qE '^(feat|fix|perf|refactor|test|docs|chore|build|ci|revert)(\([a-z0-9._/-]+\))?!?: .+' || {
+  echo "commit-msg: subject must follow Conventional Commits, e.g. 'fix(outputs): redraw on state change'" >&2
+  echo "  allowed types: feat fix perf refactor test docs chore build ci revert" >&2
+  exit 1
+}
