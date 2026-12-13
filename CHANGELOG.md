@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.2] - 2026-12-13
+
 ### Changed
 
 - The plugin's author is now shown as Furtive Loki.
+- The plugin's support and home page links now point to the project's new home, `furtiveloki/StreamAssistantForLogi` on GitHub.
+- Dependencies: `Microsoft.Extensions.Logging.Abstractions` and `System.Drawing.Common` 11.0.0 → 11.0.1 (#54, #55); `Microsoft.NET.Test.Sdk` 18.12.0 → 18.13.0 and `xunit.runner.visualstudio` 4.0.1 → 4.0.2 in the test project (#52, #56)
 
 ## [2.1.1] - 2026-11-21
 
