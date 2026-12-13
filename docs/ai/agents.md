@@ -17,11 +17,11 @@ Other AI tools don't load these files, but they are plain Markdown instructions.
 ## Suggested Workflow
 
 1. Plan the change in the main session, and name the files it will touch.
-2. Implement it, test first, in the main session on `main`. A subagent in its own git worktree needs the maintainer's agreement first, because work here is trunk-based.
+2. Implement it, test first. In a session the maintainer is watching, work on `main`. A subagent that edits code without that step-by-step review works on its own `agent/<topic>` branch in a separate git worktree, opens a PR and stops; it never merges its own PR.
 3. Review the diff with `/code-review` and `docs-sync`. Use a different agent from the one that wrote the code.
 4. Build with the plugin link on, check on a device, and commit.
 
-Once worktrees are agreed, steps 2 and 3 can run for several backlog items at once if their files don't overlap. Device checks stay with a person, one item at a time.
+Steps 2 and 3 can run for several backlog items at once if their files don't overlap. Device checks stay with a person, one item at a time.
 
 ## Building From an Agent
 
